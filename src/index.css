@@ -1,0 +1,117 @@
+@import "tailwindcss";
+
+@theme {
+  --font-display: "Poppins", ui-sans-serif, system-ui, sans-serif;
+  --font-sans: "Poppins", ui-sans-serif, system-ui, sans-serif;
+  --font-mono: "IBM Plex Mono", ui-monospace, SFMono-Regular, monospace;
+
+  /* Identité officielle ARC Recouvrement (arc-recouvrement.tn) */
+  --color-arc-navy: #003366;
+  --color-arc-navy-dark: #002244;
+  --color-arc-blue: #005599;
+  --color-arc-action: #007ACC;
+  --color-arc-cyan: #149ED3;
+  --color-arc-sky: #00AAFF;
+  --color-arc-ice: #EBF6FC;
+  --color-arc-tint: #CCE6FF;
+  --color-arc-client: #0A4B63;
+  --color-arc-client-dark: #073648;
+
+  --color-ink: #141C24;
+  --color-slate-body: #1E293B;
+  --color-slate-muted: #475569;
+  --color-canvas: #F2F5F9;
+  --color-surface: #FFFFFF;
+  --color-line: #CBD5E1;
+
+  --color-accent: #003366;
+  --color-accent-hover: #004A8F;
+  --color-accent-soft: #EBF3FA;
+
+  --color-client: #0A4B63;
+  --color-client-hover: #003366;
+  --color-client-soft: #ECF7FC;
+}
+
+@layer base {
+  html {
+    font-family: var(--font-sans);
+    color: var(--color-ink);
+    background-color: var(--color-canvas);
+  }
+
+  h1, h2, h3, h4 {
+    font-family: var(--font-display);
+    text-wrap: balance;
+  }
+
+  button:not(:disabled),
+  a[href],
+  select:not(:disabled),
+  input[type="checkbox"]:not(:disabled),
+  input[type="radio"]:not(:disabled) {
+    cursor: pointer;
+  }
+
+  input[type="checkbox"] {
+    accent-color: #003366;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    *, *::before, *::after {
+      animation-duration: 0.01ms !important;
+      animation-iteration-count: 1 !important;
+      transition-duration: 0.01ms !important;
+    }
+  }
+}
+
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
+}
+
+/* Ligne d'accent signature ARC (#00AAFF → #003366) en référence à #scrollProgress sur arc-recouvrement.tn */
+.arc-accent-bar {
+  height: 3px;
+  background: linear-gradient(90deg, #003366 0%, #007ACC 48%, #00AAFF 100%);
+}
+
+/* Scrollbars nettes aux couleurs ARC */
+::-webkit-scrollbar {
+  width: 9px;
+  height: 9px;
+}
+
+::-webkit-scrollbar-track {
+  background: #E2E8F0;
+}
+
+::-webkit-scrollbar-thumb {
+  background: #8FA6BE;
+  border-radius: 4px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: #005599;
+}
+
+/* Champ d'affichage en lecture seule nettement distinct des champs de saisie */
+.display-field {
+  border-radius: 0.5rem;
+  border: 1px solid #C5D3E0;
+  background-color: #EEF3F8;
+  padding: 0.625rem 0.75rem;
+}
+
+/* En-têtes de tableaux harmonisés à la charte ARC Recouvrement */
+.table-head-agency {
+  background-color: #E6EFF7;
+  color: #003366;
+  border-bottom: 1.5px solid #B6CCE0;
+}
+
+.table-head-client {
+  background-color: #E5F4FA;
+  color: #0A4B63;
+  border-bottom: 1.5px solid #9BD4EB;
+}
